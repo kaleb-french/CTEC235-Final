@@ -58,11 +58,11 @@ class DataBloc {
   List<Ticket> testTicket = [
     Ticket(id: 8675309, status: Status.open, priority: Priority.normal,
       customer: Customer(id: 666, name: "BallMart", address: "666 Long dr, Nowhereville, LA 71199"),
-        aof: AOF(major: "non-functional", minor: "Won't Print", type: "Printer" ),
+        aof: AOF(major: "non-functional", minor: "Won't Print", type: "Printer" , laneID: 1),
         customerNotes: "It happened", locationId: 1),
     Ticket(id: 8675310, status: Status.open, priority: Priority.normal, customer:
         Customer(id: 666, name: "BallMart", address: "666 Long dr, Nowhereville, LA 71199"),
-        aof: AOF(major: "non-functional", minor: "Won't Print", type: "Printer" ),
+        aof: AOF(major: "non-functional", minor: "Won't Print", type: "Printer", laneID: 1 ),
         customerNotes: "It happened Again", locationId: 2)];
 
   //c
@@ -73,6 +73,7 @@ class DataBloc {
         if (action is LoginTech){
          _tech = Tech(id: action.techId, name: action.name);
         }else if (action is FullLoad){
+          testTicket[0].addTech(techId: _tech.id, tech: _tech);
           _output.add(FullLoad(tickets: testTicket));
         }else if (action is UpdateTicket){
 

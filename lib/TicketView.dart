@@ -16,12 +16,19 @@ class TicketView extends StatelessWidget {
       appBar: AppBar(
         title: Text("Ticket View"),
         backgroundColor: Colors.tealAccent,
+        leading: IconButton
+          (onPressed: () => context.go("/tickets"),
+            icon: Icon(Icons.arrow_back),
+        ),
       ),
       body: StreamBuilder<DataAction>(
           stream: bloc.output,
           builder: (context, snapshot) {
             if(snapshot.data == null || snapshot.data is! TicketLoaded){
               bloc.input.add(LoadTicket(ticketID: ticketNumber));
+              return Center(
+                child: CircularProgressIndicator(),
+              );
             }
             final data = snapshot.data as TicketLoaded;
             final Ticket ticket = data.ticket;
@@ -29,7 +36,9 @@ class TicketView extends StatelessWidget {
             return Container(
               padding: EdgeInsets.all(6),
               color: Colors.grey,
-              child: Column(
+              child: SingleChildScrollView(
+                child:
+                Column(
                 children: [
                   Card(
                       shape: RoundedRectangleBorder(
@@ -86,14 +95,19 @@ class TicketView extends StatelessWidget {
                                 children: [
                               ElevatedButton(
                                   onPressed: (){
-                                    
+                                    context.go("/ticket/${ticketNumber}/labors");
                                   }, child: Text("Labors")
                               ),
                               ElevatedButton(
                                   onPressed: (){
 
                                 }, child: Text("Equipment")
-                              )
+                              ),
+                              ElevatedButton(
+                                  onPressed: (){
+
+                                }, child: Text("Close")
+                              ),
                                 ]
                               ),
                             ]
@@ -199,8 +213,64 @@ class TicketView extends StatelessWidget {
                             ]
                         ),
                       )
+                  ),
+                  Card(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      color: Colors.white70,
+                      child:
+                      Padding(padding: const EdgeInsets.all(48),
+                        child:
+                        Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Center(
+                                child:
+                                Text("Issue",
+                                    style: TextStyle(
+                                      fontSize: 22,
+                                    )
+                                ),
+                              ),
+                              Divider(),
+                              Column(
+                                  children: [
+                                    Text("Lane ID:",
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                        )),
+                                    Text("${ticket.aof.laneID}"),
+                                  ]
+                              ),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text("Type | Major | Minor ",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  Text("${ticket.aof.type} | ${ticket.aof.major} | ${ticket.aof.minor}"),
+                                ],
+                              ),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text("Customer Notes:",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  Text("${ticket.customerNotes}"),
+                                ],
+                              ),
+                            ]
+                        ),
+                      )
                   )
                 ],
+              ),
               ),
             );
           }

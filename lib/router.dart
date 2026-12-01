@@ -1,3 +1,4 @@
+import 'package:final_project/LaborView.dart';
 import 'package:final_project/TicketView.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -17,6 +18,12 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) {
         final ticketNumber = int.parse(state.pathParameters["id"]!);
         return TicketView(ticketNumber: ticketNumber);
+      }
+    ),
+  GoRoute(path: "/ticket/:id/labors",
+    builder: (context, state) {
+      final ticketNumber = int.parse(state.pathParameters["id"]!);
+      return LaborView(ticketId: ticketNumber);
       }
     ),
   ],
