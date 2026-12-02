@@ -105,7 +105,35 @@ class TicketView extends StatelessWidget {
                               ),
                               ElevatedButton(
                                   onPressed: (){
+                                    //if has labors, notes, and end.
+                                    if(ticket.labor!.isNotEmpty){
+                                      if(ticket.labor!.last.end != "" && ticket.labor!.last.notes != ""){
+                                        //do the thing
+                                        ticket.tech = null;
+                                        ticket.techId = 99;
+                                        ticket.status = Status.closed;
+                                        bloc.input.add(UpdateTicket(ticket: ticket));
+                                        context.go("/tickets");
+                                      }else {
+                                        ScaffoldMessenger.of(context).showSnackBar(
+                                            SnackBar(
+                                              content: Text("Labor needs end and notes!"),
+                                            ),
+                                        );
+                                        return;
+                                      }
+                                    }else{
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                          SnackBar(
+                                            content: Text("No Labor Entry!"),
+                                          ),
+                                      );
+                                      return;
+                                    }
 
+                                    //edit ticket
+                                    //send ticket update
+                                    //go to ticketsList
                                 }, child: Text("Close")
                               ),
                                 ]

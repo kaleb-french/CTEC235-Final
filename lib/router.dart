@@ -1,3 +1,4 @@
+import 'package:final_project/AdminView.dart';
 import 'package:final_project/LaborView.dart';
 import 'package:final_project/TicketView.dart';
 import 'package:flutter/material.dart';
@@ -26,5 +27,10 @@ final GoRouter appRouter = GoRouter(
       return LaborView(ticketId: ticketNumber);
       }
     ),
+      GoRoute(path: "/admin",
+      builder: (context, state) {
+        return AdminView();
+      }
+    )
   ],
 );

@@ -14,6 +14,15 @@ class TicketList extends StatelessWidget{
         appBar: AppBar(
           title: Text("Ticket List"),
           backgroundColor: Colors.blueAccent,
+          leading: TextButton(onPressed: () => context.go("/"),
+            child: Text("logout",
+              style: TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.bold,
+                color: Colors.yellow,
+              ),
+            ),
+          ),
         ),
         body: StreamBuilder<DataAction>(
           stream: bloc.output,

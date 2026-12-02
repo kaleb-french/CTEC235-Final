@@ -31,7 +31,8 @@ class LoginField extends StatelessWidget{
                 dropdownMenuEntries: [
                   DropdownMenuEntry(value: "1 Kaleb", label: "Kaleb"),
                   DropdownMenuEntry(value: "2 Gerald", label: "Gerald"),
-                  DropdownMenuEntry(value: "3 Jordan", label: "Jordan")
+                  DropdownMenuEntry(value: "3 Jordan", label: "Jordan"),
+                  DropdownMenuEntry(value: "99 Admin", label: "Admin")
                 ],
                 onSelected: (value){
                 tech = value;
@@ -41,7 +42,11 @@ class LoginField extends StatelessWidget{
               if (tech != null) {
                 List<String> techId = tech!.split(" ");
                 bloc.input.add(LoginTech(techId: int.parse(techId[0]), name: techId[1]));
-                context.go("/tickets");
+                if(techId[0] != "99") {
+                  context.go("/tickets");
+                }else if(techId[0] == "99"){
+                  context.go("/admin");
+                }
               }
             }, child: Text("Login"))
           ],

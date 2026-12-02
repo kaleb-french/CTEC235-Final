@@ -35,6 +35,7 @@ class LaborView extends StatelessWidget{
           }
           final data = snapshot.data as TicketLoaded;
           final Ticket ticket = data.ticket;
+          Labor? loadedLabor;
 
           return Container(
             color: Colors.grey,
@@ -44,10 +45,10 @@ class LaborView extends StatelessWidget{
                        ListView.builder(
                          shrinkWrap: true,
                           physics: NeverScrollableScrollPhysics(),
-                          itemCount: ticket.labor.length,
+                          itemCount: ticket.labor!.length,
                           itemBuilder: (context, index){
-                            final entry = ticket.labor[index];
-                            
+                            final entry = ticket.labor![index];
+
                             return Card(
                               child: Column(
                                 children: [
@@ -77,7 +78,11 @@ class LaborView extends StatelessWidget{
                                   Text("${entry.notes}"),
                                   ElevatedButton(
                                       onPressed: () {
-                                        
+                                        loadedLabor = entry;
+                                        StartController.text = loadedLabor!.start;
+                                        EndController.text = loadedLabor!.end! ?? "";
+                                        NotesController.text = loadedLabor!.notes! ?? "";
+
                                       }, child: Text("Edit")
                                   ),
                                 ],
@@ -128,7 +133,14 @@ class LaborView extends StatelessWidget{
                             ),
                             ElevatedButton(
                                 onPressed: () {
-                                  
+                                  if(loadedLabor != null){
+                                    loadedLabor?.notes = NotesController.text;
+                                    loadedLabor?.start = StartController.text;
+                                    loadedLabor?.end = EndController.text;
+                                    bloc.input.add(UpdateLabor(labor: loadedLabor!));
+                                  }else{
+                                    bloc.input.add(NewLabor(ticketId: ticket.id, start: StartController.text, end: EndController.text, notes: NotesController.text));
+                                  }
                                 }, child: Text("Submit")
                             )
                           ],
